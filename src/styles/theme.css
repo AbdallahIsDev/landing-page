@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   KEYSTONE — DESIGN SYSTEM (Tailwind v4, CSS-first)
+   --------------------------------------------------------------------------
+   Brand: project intelligence for construction ("ink + clay + brass on bone").
+   Every token below is the single source of truth for the whole page.
+   ========================================================================== */
+
+@theme {
+  /* ---- Typography -------------------------------------------------------
+     Fixed pairing per project brief:
+     --font-head: Space Grotesk (display) · --font-body: Inter (body/UI)
+     Loaded self-hosted via @fontsource in main.tsx (font-display: swap). */
+  --font-head: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* ---- Color: warm neutral "ink" scale ---------------------------------- */
+  --color-ink-950: #12100d; /* deepest dark — footer / CTA band              */
+  --color-ink-900: #17150f; /* primary dark surface                          */
+  --color-ink-800: #201d16; /* raised dark surface                           */
+  --color-ink-700: #2c2820; /* dark hairline / hover surfaces                */
+  --color-ink-600: #3d382e;
+  --color-ink-500: #554f42;
+  --color-ink-400: #716a5b;
+  --color-ink-300: #948c7b;
+  --color-ink-200: #beb5a1;
+  --color-ink-100: #ded6c4;
+  --color-ink-50:  #efeae0;
+
+  /* ---- Color: light surfaces -------------------------------------------- */
+  --color-bone:   #f4efe5; /* page background (warm off-white)              */
+  --color-paper:  #fdfbf6; /* raised card surface on bone                   */
+  --color-ash:    #e3dbc8; /* hairline borders on light                     */
+  --color-smoke:  #6e675a; /* muted body text on light                      */
+
+  /* ---- Color: accent — burnt clay (terracotta, NOT indigo/violet) ------- */
+  --color-clay-700: #9e3a12;
+  --color-clay-600: #b8461a; /* hover / strong text on light                */
+  --color-clay-500: #c94e1d; /* primary accent                              */
+  --color-clay-400: #e0642c;
+  --color-clay-300: #ee8a5a;
+  --color-clay-100: #f6ded0; /* tinted chip backgrounds                     */
+  --color-clay-50:  #fbeae0;
+
+  /* ---- Color: secondary accent — brass ---------------------------------- */
+  --color-brass-600: #8a6227;
+  --color-brass-500: #a87b3d;
+  --color-brass-400: #be9352;
+  --color-brass-300: #d3b183;
+  --color-brass-100: #ebdcc2;
+
+  /* ---- Semantic aliases -------------------------------------------------- */
+  --color-surface:      #fdfbf6;
+  --color-surface-muted:#f0e9dd;
+  --color-line:         #e3dbc8;
+  --color-line-dark:    #2c2820;
+  --color-muted:        #6e675a;
+  --color-muted-dark:   #a99f8d;
+  --color-accent:       #c94e1d;
+
+  /* ---- Type scale — modular (≈1.25) with fluid display ------------------- */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: 0.16em;
+  --text-caption--font-weight: 600;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.55;
+
+  --text-base: 1rem;
+  --text-base--line-height: 1.7;
+
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.65;
+
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.015em;
+
+  --text-h2: clamp(1.75rem, 1.15rem + 1.9vw, 2.5rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.025em;
+
+  --text-display: clamp(2.6rem, 1.5rem + 4.4vw, 4.625rem);
+  --text-display--line-height: 1.0;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 600;
+
+  /* ---- Radii — soft-but-editorial, one language everywhere -------------- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  /* ---- Shadows — ambient + the signature hard-offset shadow ------------- */
+  --shadow-card: 0 1px 2px rgb(23 21 15 / 0.06), 0 10px 30px -12px rgb(23 21 15 / 0.14);
+  --shadow-lift: 0 2px 6px rgb(23 21 15 / 0.08), 0 24px 48px -16px rgb(23 21 15 / 0.22);
+  --shadow-hard:     5px 5px 0 0 #17150f; /* signature: hard offset, no blur */
+  --shadow-hard-clay: 5px 5px 0 0 #c94e1d;
+  --shadow-hard-bone: 5px 5px 0 0 #f4efe5;
+
+  /* ---- Motion tokens ------------------------------------------------------ */
+  --animate-marquee:  marquee 38s linear infinite;
+  --animate-float:    float 7s ease-in-out infinite;
+  --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgb(201 78 29 / 0.45); }
+    50% { opacity: 0.75; box-shadow: 0 0 0 7px rgb(201 78 29 / 0); }
+  }
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: auto; /* Lenis owns smooth scrolling when enabled */
+  }
+  body {
+    background-color: var(--color-bone);
+    color: var(--color-ink-900);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  ::selection {
+    background-color: var(--color-clay-500);
+    color: var(--color-paper);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-clay-500);
+    outline-offset: 3px;
+    border-radius: var(--radius-xs);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-head);
+  }
+
+  /* Full-page paper grain — a fixed, non-interactive noise overlay that
+     gives every flat surface a tactile, printed feel. 3.5% opacity. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Lenis smooth-scroll recommended styles */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: hidden; }
+}
+
+/* ==========================================================================
+   UTILITIES
+   ========================================================================== */
+@layer utilities {
+  /* SplitText line masks — chars rise inside a clipped line box */
+  .split-line { overflow: hidden; }
+
+  /* Horizontal edge fade for marquees */
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+
+  /* Hollow display text (watermarks, giant numerals) */
+  .text-outline-ink {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-ink-200);
+  }
+  .text-outline-bone {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(244 239 229 / 0.28);
+  }
+
+  /* Construction-grid patterns (poster fallbacks, site-map mock) */
+  .bg-grid-light {
+    background-image:
+      linear-gradient(to right, rgb(23 21 15 / 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(23 21 15 / 0.055) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgb(244 239 229 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(244 239 229 / 0.05) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+
+  /* Placeholder hatch — subtle diagonal striping for labeled asset slots */
+  .bg-hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgb(23 21 15 / 0.045) 0 1px,
+      transparent 1px 9px
+    );
+  }
+  .bg-hatch-dark {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgb(244 239 229 / 0.06) 0 1px,
+      transparent 1px 9px
+    );
+  }
+
+  /* Animated link underline (scaleX wipe) */
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Tabular numerals for counters / prices */
+  .tnum { font-variant-numeric: tabular-nums; }
+}
